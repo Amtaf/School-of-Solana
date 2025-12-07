@@ -1,0 +1,340 @@
+{
+  "accounts": [
+    {
+      "discriminator": [
+        31,
+        213,
+        123,
+        187,
+        186,
+        22,
+        218,
+        155
+      ],
+      "name": "Escrow"
+    }
+  ],
+  "address": "9JkhmwBvJ4kU9V8Ggu2HXXZkRZsqyZmNpd7HbnChbnkU",
+  "errors": [
+    {
+      "code": 6000,
+      "msg": "Insufficient balance to deposit",
+      "name": "InsufficientBalance"
+    },
+    {
+      "code": 6001,
+      "msg": "Unauthorized action",
+      "name": "Unauthorized"
+    },
+    {
+      "code": 6002,
+      "msg": "Escrow already released",
+      "name": "AlreadyReleased"
+    },
+    {
+      "code": 6003,
+      "msg": "Escrow not funded yet",
+      "name": "NotFunded"
+    }
+  ],
+  "instructions": [
+    {
+      "accounts": [
+        {
+          "name": "initializer",
+          "relations": [
+            "escrow"
+          ],
+          "signer": true,
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  69,
+                  83,
+                  67,
+                  82,
+                  79,
+                  87,
+                  95,
+                  83,
+                  69,
+                  69,
+                  68
+                ]
+              },
+              {
+                "account": "Escrow",
+                "kind": "account",
+                "path": "escrow.initializer"
+              },
+              {
+                "account": "Escrow",
+                "kind": "account",
+                "path": "escrow.receiver"
+              }
+            ]
+          },
+          "writable": true
+        },
+        {
+          "address": "11111111111111111111111111111111",
+          "name": "system_program"
+        }
+      ],
+      "args": [],
+      "discriminator": [
+        224,
+        142,
+        192,
+        171,
+        181,
+        249,
+        166,
+        108
+      ],
+      "name": "_cancel_escrow"
+    },
+    {
+      "accounts": [
+        {
+          "name": "initializer",
+          "relations": [
+            "escrow"
+          ],
+          "signer": true,
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  69,
+                  83,
+                  67,
+                  82,
+                  79,
+                  87,
+                  95,
+                  83,
+                  69,
+                  69,
+                  68
+                ]
+              },
+              {
+                "account": "Escrow",
+                "kind": "account",
+                "path": "escrow.initializer"
+              },
+              {
+                "account": "Escrow",
+                "kind": "account",
+                "path": "escrow.receiver"
+              }
+            ]
+          },
+          "writable": true
+        },
+        {
+          "address": "11111111111111111111111111111111",
+          "name": "system_program"
+        }
+      ],
+      "args": [],
+      "discriminator": [
+        52,
+        198,
+        188,
+        174,
+        164,
+        187,
+        242,
+        21
+      ],
+      "name": "_deposit_escrow"
+    },
+    {
+      "accounts": [
+        {
+          "name": "initializer",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "docs": [
+            "The receiver is an unchecked account because we only need its public key",
+            "to initialize the escrow. No data or ownership validation is required here."
+          ],
+          "name": "receiver"
+        },
+        {
+          "name": "escrow",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  69,
+                  83,
+                  67,
+                  82,
+                  79,
+                  87,
+                  95,
+                  83,
+                  69,
+                  69,
+                  68
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "initializer"
+              },
+              {
+                "kind": "account",
+                "path": "receiver"
+              }
+            ]
+          },
+          "writable": true
+        },
+        {
+          "address": "11111111111111111111111111111111",
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ],
+      "discriminator": [
+        123,
+        160,
+        211,
+        240,
+        234,
+        183,
+        163,
+        103
+      ],
+      "name": "_initialize_escrow"
+    },
+    {
+      "accounts": [
+        {
+          "name": "initializer",
+          "relations": [
+            "escrow"
+          ],
+          "signer": true,
+          "writable": true
+        },
+        {
+          "docs": [
+            "we only transfer lamports to it, not read or mutate its data."
+          ],
+          "name": "receiver",
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  69,
+                  83,
+                  67,
+                  82,
+                  79,
+                  87,
+                  95,
+                  83,
+                  69,
+                  69,
+                  68
+                ]
+              },
+              {
+                "account": "Escrow",
+                "kind": "account",
+                "path": "escrow.initializer"
+              },
+              {
+                "account": "Escrow",
+                "kind": "account",
+                "path": "escrow.receiver"
+              }
+            ]
+          },
+          "writable": true
+        },
+        {
+          "address": "11111111111111111111111111111111",
+          "name": "system_program"
+        }
+      ],
+      "args": [],
+      "discriminator": [
+        121,
+        83,
+        50,
+        108,
+        81,
+        140,
+        29,
+        227
+      ],
+      "name": "_release_escrow"
+    }
+  ],
+  "metadata": {
+    "description": "Created with Anchor",
+    "name": "escrow",
+    "spec": "0.1.0",
+    "version": "0.1.0"
+  },
+  "types": [
+    {
+      "name": "Escrow",
+      "type": {
+        "fields": [
+          {
+            "name": "initializer",
+            "type": "pubkey"
+          },
+          {
+            "name": "receiver",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "is_released",
+            "type": "bool"
+          }
+        ],
+        "kind": "struct"
+      }
+    }
+  ]
+}
